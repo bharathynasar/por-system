@@ -106,6 +106,7 @@ model PurchaseOrderRequest {
   uom           String
   notes         String?
   status        PORStatus       @default(Draft)
+  botStatus     String?         @default("pending")
   createdBy     String
   createdAt     DateTime        @default(now())
   updatedAt     DateTime        @updatedAt

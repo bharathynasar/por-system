@@ -64,7 +64,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     // Update POR status
     const updatedPor = await prisma.purchaseOrderRequest.update({
       where: { id },
-      data: { status: 'Approved' },
+      data: { 
+        status: 'Approved',
+        botStatus: 'Ready'
+      },
       include: {
         company: true,
         client: true,
